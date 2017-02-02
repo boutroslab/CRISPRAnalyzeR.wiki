@@ -9,12 +9,6 @@ CRISPRAnalyeR is a web-based, fully interactive suite for the analysis and docum
 
 **Check out the [Wiki Page](https://github.com/boutroslab/crispr-analyzer/wiki) or scroll down for more information and help**
 
----
-
-#<i class="fa fa-info" aria-hidden="true"></i> CRISPRAnalyzeR will be available for download soon - stay tuned!
-
----
-
 **You can use the provided CRISPRAnalyzeR web-service or download the suite for installation within your lab/company.**
 
 CRISPRAnalyzeR has been specifically developed to provide a fully-interactive, hollistic and exploratory analysis of pooled CRISPR Screens especially for those people that perform the screens themselves.

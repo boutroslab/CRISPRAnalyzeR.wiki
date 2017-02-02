@@ -59,7 +59,7 @@ Python Scipy | latest | https://www.scipy.org/
 
 # How to Install CRISPRAnalyzeR using the provided Docker Container
 
-<img src="./images/large_h-trans.png" width="30%">
+<img src="https://github.com/boutroslab/crispr-analyzer/blob/master/images/large_h-trans.png" width="30%">
 
 CRISPRAnalyzeR is available for a **platform-independent installation** as a so called Docker container.
 
@@ -161,7 +161,7 @@ this means you always need to add `-e` in front of the parameters, e.g.:
 
 ## Installation Tutorial macOS
 
-[![CRISPRAnalyzeR Report Preview](./images/CRISPRAnalyzeR_YT_macos.png)](https://youtu.be/IFPojCjW0ns)
+[![CRISPRAnalyzeR Report Preview](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CRISPRAnalyzeR_YT_macos.png)](https://youtu.be/IFPojCjW0ns)
 
 
 

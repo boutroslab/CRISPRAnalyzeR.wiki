@@ -64,8 +64,8 @@ Furthermore, we implmented TWO analysis workflows based on bayesion models that 
 
 __Use various external ressources to enrich information about your favourite candidate - all within the app and included in your report!__
 
-<img src="./images/CRISPRAnalyzeR_gene_annotation.png" width="50%">
+<img src="https://github.com/boutroslab/crispr-analyzer/blob/master/images/CRISPRAnalyzeR_gene_annotation.png" width="50%">
 
 ## Interactive Report
 
-[![CRISPRAnalyzeR Report Preview](./images/CRISPRAnalyzeR_YT_report1.png)](https://www.youtube.com/embed/eusAj4LrSik)
+[![CRISPRAnalyzeR Report Preview](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CRISPRAnalyzeR_YT_report1.png)](https://www.youtube.com/embed/eusAj4LrSik)

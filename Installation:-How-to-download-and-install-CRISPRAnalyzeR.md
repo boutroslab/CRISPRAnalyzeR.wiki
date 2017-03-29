@@ -75,13 +75,13 @@ __Individual Steps__
 6. Install the Docker Toolbox
 7. Start Kitematic, which comes with the docker toolbox
 8. Search for CRISPRAnalyzeR  
-	![Search for CRISPRAnalyzeR](./images/CA_kitematic_search.png)
+	![Search for CRISPRAnalyzeR](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_search.png)
 9. Select CREATE to install the latest stable version of CRISPRAnalyzeR to install CRISPRAnalyzeR  
 10. Go to SETTINGS to adjust the parameters as shown below  
-	![CA_overview](./images/CA_kitematic_overview.png)
+	![CA_overview](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_overview.png)
 11. Hit the START button to start CRISPRAnalyzeR
 12. Copy the URL to the web browser to access CRISPRAnalyzeR  
-	![CA_url](./images/CA_kitematic_URL.png)
+	![CA_url](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_URL.png)
 
 
 
@@ -89,7 +89,7 @@ __Individual Steps__
 
 Hit the start, stop or restart button.  
 
-![CA_overview](./images/CA_kitematic_overview.png)
+![CA_overview](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_overview.png)
 
 ### How to adjust the CRISPRAnalyzeR settings
 
@@ -98,17 +98,17 @@ With the user-interface provided by Kitematic, you can easily adjust all paramet
 
 Open Kitematic and click on the CRISPRAnalyzeR image - you will see a SETTING button on the top right.
 
-![CA_Options](./images/CA_kitematic_settings.png)
+![CA_Options](https://github.com/boutroslab/crispr-analyzer/blob/master/images/images/CA_kitematic_settings.png)
 
 
 ### Install specific version
 
 1. Search for CRISPRAnalyzeR in the Kitematic UI repository
 2. Click on the three dots for more options  
-	![More options](./images/CA_kitematic_moreoptions.png)
+	![More options](https://github.com/boutroslab/crispr-analyzer/blob/master/images/images/CA_kitematic_moreoptions.png)
 3. Click on "Selected version"
 4. Select the version you want  
-	![Version](./images/CA_kitematic_version.png)
+	![Version](https://github.com/boutroslab/crispr-analyzer/blob/master/images/images/CA_kitematic_version.png)
 5. Click on the X at the bottom right
 6. Click CREATE
 

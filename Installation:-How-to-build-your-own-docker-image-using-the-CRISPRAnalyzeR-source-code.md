@@ -1,7 +1,7 @@
 # How to build the docker image for CRISPRAnalyzeR
 
 Download a source-code release form the RELEASES page and extract it into a new folder.  
-Navigate to the new folder open the README.MD file and follow the instructions.
+Navigate to the ** docker ** folder inside it, open README.MD file and follow the instructions.
 
 Navigate to the folder where this dockerfile is located. This will be the folder that is used to create the docker image file.
 

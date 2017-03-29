@@ -2,17 +2,14 @@
 
 #### You can also check our [live demo](http://crispr-analyzer.dkfz.de), which you can also use to analyse your screening data.
 
-CRISPRAnalyzeR can be downloaded as a pre-configured app (using Docker) or as source code.
+CRISPRAnalyzeR can be downloaded as as source code and is also available for a **platform-independent installation** as pre-configured docker image.
+
+
+__Please have a look at the installation tutorials below, which will assist you with the installation__
+
 
 __We encourage users to obtain the pre-configured application which is described below.__
 
----
-
-__Scroll down for the download options.__ 
-
-__See the minimum system requirements and licensing information.__
-
----
 
 **The idea of installing CRISPRAnalyzeR is to provide a single installation within a Lab/Institute, so that everyone can access it via the web browser.  
 However, you can also also install CRISPRAnalyzeR on your local machine.**
@@ -21,13 +18,15 @@ However, you can also also install CRISPRAnalyzeR on your local machine.**
 CRISPRAnalyzeR is based on R Shiny and uses many different R packages and tools which are listed separately.
 For a source code installation, we recommend the use of Ubuntu.
 
- | Source Code Installation | Docker Container Installation
+
+Type | Source Code Installation | Docker Container Installation
 ----|---|----
 Operating System|Ubuntu|Any supported OS by Docker
 CPU|Dual Core (Quad Core recommended)| Dual Core (Quad Core recommended)
 RAM|8 GB| 8GB
 HDD|512 GB (SSD recommended)| 512 GB (SSD recommended)
 Additional Software Packages | **See list below!** | All included in container
+
 
 
 ### Licenses
@@ -50,22 +49,78 @@ http://www.ip.mountsinai.org/
 
 __It is your responsibility to obtain all required licenses in case of commercial usage!__
 
----
-
-# How to Install CRISPRAnalyzeR using the provided Docker Container
 
 <img src="https://github.com/boutroslab/crispr-analyzer/blob/master/images/large_h-trans.png" width="30%">
 
-CRISPRAnalyzeR is available for a **platform-independent installation** as a so called Docker container.
 
 
-You can install the CRISPRAnalyzeR by two ways:
-1. Directly run the latest version from the online resource
-2. Download and install CRISPRAnalyzeR on your machine before running it
 
-__Please have a look at the installation tutorials below, which will assist you with the installation__
+## User-Interface based installation (recommended) on macOS and Windows
 
-## Run and install directly from online resource
+__Installation Tutorial__
+
+<a href="https://www.youtube.com/watch?v=jlhpsN65" target="_blank"><img src="https://github.com/boutroslab/crispr-analyzer/blob/master/images/CRISPRAnalyzeR_YT_kitematic.png" width="40%" alt="CRISPRAnalyzeR: How to install it using Kitematic"></a>
+
+This installation will use a tool called Kitematic to offer a user interface to start, stop or change settings of the CRISPRAnalyzeR.  
+In principal, you first install and start docker, then install and start kitematic and finally download CRISPRAnalyzeR.  
+
+__Individual Steps__
+
+1. Download the Docker Installer for your operating system from the [Docker Website](https://www.docker.com/community-edition#/download)
+2. Install the downloaded file
+3. Start Docker on your machine (e.g. by double clicking on the Docker icon on windows or Mac). 
+   A small docker symbol in the taskbar will tell you that docker is ready.
+4. Then download the docker toolbox and proceed as described above.
+5. Download the [Docker Toolbox](https://www.docker.com/products/docker-toolbox) from the docker [website](https://www.docker.com/products/docker-toolbox)
+6. Install the Docker Toolbox
+7. Start Kitematic, which comes with the docker toolbox
+8. Search for CRISPRAnalyzeR  
+	![Search for CRISPRAnalyzeR](./images/CA_kitematic_search.png)
+9. Select CREATE to install the latest stable version of CRISPRAnalyzeR to install CRISPRAnalyzeR  
+10. Go to SETTINGS to adjust the parameters as shown below  
+	![CA_overview](./images/CA_kitematic_overview.png)
+11. Hit the START button to start CRISPRAnalyzeR
+12. Copy the URL to the web browser to access CRISPRAnalyzeR  
+	![CA_url](./images/CA_kitematic_URL.png)
+
+
+
+### How to Start, Stop or Restart CRISPRAnalyzeR
+
+Hit the start, stop or restart button.  
+
+![CA_overview](./images/CA_kitematic_overview.png)
+
+### How to adjust the CRISPRAnalyzeR settings
+
+As mentioned below, CRISPRAnalyzeR can be adjusted with several parameters.  
+With the user-interface provided by Kitematic, you can easily adjust all parameters from the Settings section.  
+
+Open Kitematic and click on the CRISPRAnalyzeR image - you will see a SETTING button on the top right.
+
+![CA_Options](./images/CA_kitematic_settings.png)
+
+
+### Install specific version
+
+1. Search for CRISPRAnalyzeR in the Kitematic UI repository
+2. Click on the three dots for more options  
+	![More options](./images/CA_kitematic_moreoptions.png)
+3. Click on "Selected version"
+4. Select the version you want  
+	![Version](./images/CA_kitematic_version.png)
+5. Click on the X at the bottom right
+6. Click CREATE
+
+
+---
+
+## Command Line Installation (advanced users)
+
+#### Installation Tutorial macOS
+<a href="https://youtu.be/IFPojCjW0ns" target="_blank"><img src="https://github.com/boutroslab/crispr-analyzer/blob/master/images/CRISPRAnalyzeR_YT_macos.png" width="40%" alt="CRISPRAnalyzeR: How to install command line version"></a>
+
+
 
 1. Download the Docker Installer for your operating system from the [Docker Website](https://www.docker.com/products/overview)
 2. Install the downloaded file
@@ -119,7 +174,7 @@ You can start and stop the CRISPRanalyzeR using docker.
 
 ---
 
-## Available Paramaters to start CRISPRAnalyzeR
+# Available Paramaters to start CRISPRAnalyzeR
 
 CRISPRAnalyzeR has been designed to be installed once on a machine and then accessed via a webbrowser. Therefore, you can adjust all parameters during the start of the CRISPRAnalyzeR.
 
@@ -128,11 +183,13 @@ Parameter | Meaning | Default Value | Accepted Values
 __websockets_behind_proxy__ | use Websocket protocol | TRUE | TRUE or FALSE
 __verbose_logfiles__ | output of log files | TRUE | TRUE or FALSE
 __COSMIC_database__ | Filename of the COSMIC Mutant database (CosmicMutantExport.tsv) | NULL | CosmicMutantExport.tsv
-__disable_EnrichR__ | Whether to Disable the Enrichr API access | FALSE | TRUE or FALSE
+__EnrichR__ | Whether to enable or disable the Enrichr API access | TRUE | TRUE or FALSE
 __EnrichR_URL__ | URL to the Enrichr API | http://amp.pharm.mssm.edu/Enrichr/ | Any URL
+__max_upload__ | Maximum size of uploaded files in Megabytes | 4096 | any number  
 __bowtie_threads__ | Number of bowtie2 threads for mapping | 2 | any number, must be equal or smaller the number of CPU cores
 __proxy_url__ | URL to your Proxy server | NULL | URL or NULL to inactivate
 __proxy_port__ | Proxy server Port | NULL |Port number of NULL to inactivate
+
 
 ### How to use the parameters
 
@@ -155,31 +212,8 @@ docker run --rm -e bowtie_threads=4 -e proxy_url="http://thisismyproxy.com" -e p
 ```
 
 
-## Installation Tutorial macOS
-<a href="https://youtu.be/IFPojCjW0ns" target="_blank"><img src="https://github.com/boutroslab/crispr-analyzer/blob/master/images/CRISPRAnalyzeR_YT_macos.png" width="30%" alt="CRISPRAnalyzeR Report Preview"></a>
-
-
 
 
 ## Installation Tutorial Windows
 
 ## Installation Tutorial Ubuntu
-
-
----
-
-# Source Code
-
-More information will be here soon.
-
-### Additional Required Software
-
-Software | Version | Link 
----------|---------|------
-Bowtie2 | 2.29 | http://bowtie-bio.sourceforge.net/bowtie2/index.shtml
-CRISPR ReEvaluation Tool | Latest | https://github.com/boutroslab/Supplemental-Material
-PERL | 5 | https://www.perl.org/
-Python | 2.7.11 | https://www.python.org/ 
-Python Scipy | latest | https://www.scipy.org/
-
----

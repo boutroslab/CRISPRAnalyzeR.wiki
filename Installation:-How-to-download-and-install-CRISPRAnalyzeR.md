@@ -98,7 +98,7 @@ With the user-interface provided by Kitematic, you can easily adjust all paramet
 
 Open Kitematic and click on the CRISPRAnalyzeR image - you will see a SETTING button on the top right.
 
-![CA_Options](https://github.com/boutroslab/crispr-analyzer/blob/master/images/images/CA_kitematic_settings.png)
+![CA_Options](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_settings.png)
 
 
 ### Install specific version

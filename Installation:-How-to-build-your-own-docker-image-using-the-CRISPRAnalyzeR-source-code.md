@@ -1,9 +1,11 @@
 # How to build the docker image for CRISPRAnalyzeR
 
-Download a source-code release form the RELEASES page and extract it into a new folder.  
-Navigate to the ** docker ** folder inside it, open README.MD file and follow the instructions.
+Download a source-code release version and extract it into a new folder.  
+Open the folder and navigate to the **docker** folder, where the **dockerfile** is located. This will be the folder that is used to create the docker image file.
 
-Navigate to the folder where this dockerfile is located. This will be the folder that is used to create the docker image file.
+e.g. `/userpath/extracted/CRISPRAnalyzer/docker/`  
+
+Everything mentioned below will take place there!  
 
 In general, CRISPRAnalyzeR source code will be retrieved by cloning. In principle, this can be changed to use any fork of CRISPRAnalzyeR, as long as the file structure remains the same!
 
@@ -22,14 +24,27 @@ wget https://sourceforge.net/projects/bowtie-bio/files/bowtie/1.2.0/bowtie-1.2-l
 wget http://downloads.sourceforge.net/project/mageck/0.5/mageck-0.5.5.tar.gz
 ```
 
-## Clone the CRISPRAnalyzeR source code
+## Add the CRISPRAnalyzeR source code
 
-Now clone the CRISPRAnalyzeR project into the caR-release-git folder and sync the source to caR-release. 
-The content of caR-release is the source code of CRISPRAnalyzeR and will be used for building the docker image.
+Make a new folder **caR-release**
 
 ```bash
 mkdir ./caR-release
+```
 
+Now you can just copy the contents of the **source** folder into the **caR-release** folder OR you can clone the source from the GitHub repository.  
+
+### Alternative 1: Copy the contents from the source folder
+
+
+Just copy all files and folders from within the source folder to the caR-release folder and you can proceed **with building the image**.
+
+
+### Alternative 2: Clone from GitHub repository
+If you want to clone it instead of copy the source folder, clone the CRISPRAnalyzeR project into the caR-release-git folder and sync the source to caR-release. 
+The content of caR-release is the source code of CRISPRAnalyzeR and will be used for building the docker image.
+
+```bash
 git clone git@github.com:boutroslab/CRISPRAnalyzeR.git ./caR-release-git
 
 rsync -rav caR-release-git/ caR-release/source --exclude=.git
@@ -60,3 +75,4 @@ http://localhost/CRISPRAnalyzeR
 ```
 
 If this works you have successfully created a CRISPRAnalyzeR docker image!
+

@@ -105,10 +105,10 @@ Open Kitematic and click on the CRISPRAnalyzeR image - you will see a SETTING bu
 
 1. Search for CRISPRAnalyzeR in the Kitematic UI repository
 2. Click on the three dots for more options  
-	![More options](https://github.com/boutroslab/crispr-analyzer/blob/master/images/images/CA_kitematic_moreoptions.png)
+	![More options](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_moreoptions.png)
 3. Click on "Selected version"
 4. Select the version you want  
-	![Version](https://github.com/boutroslab/crispr-analyzer/blob/master/images/images/CA_kitematic_version.png)
+	![Version](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_version.png)
 5. Click on the X at the bottom right
 6. Click CREATE
 

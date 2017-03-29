@@ -1,5 +1,8 @@
 ## How to use the COSMIC Database and Enrichr API
+
 ### COSMIC (Catalogue Of Somatic Mutations In Cancer)
+
+__Please note: COSMIC Database access only works in the commmand line installation.__
 
 The COSMIC database can be found [here](https://cancer.sanger.ac.uk/cosmic).
 By default, we do not provide the COSMIC database due to licensing compatibility.
@@ -37,6 +40,8 @@ More information can be found at the [Enrichr Help Page](http://amp.pharm.mssm.e
 
 ## How to perform local sgRNA Re-evaluation
 
+__Please note: local sgRNA re-evaluation is only supported in the command line installation, not in the Kitematic installation__
+
 CRISPRAnalyzeR re-evaluated your sgRNAs during the analysis process. By default, this is done by sending the sgRNAs to www.e-crisp.org and downloading the files again.
 However, you can also perform a local re-evaluation of your sgRNAs!
 
@@ -73,3 +78,4 @@ Again, replace _*DATABASEFOLDER*_ with your absolute path.
 ```bash
 docker run --rm -v *DATABASEFOLDER*:/srv/shiny-server/CRISPRAnalyzeR/database -p 80:3838 boutroslab/crispranalyzer:latest
 ```
+

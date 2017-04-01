@@ -1,3 +1,5 @@
+
+
 # How to download the CRISPRAnalyzeR
 
 #### You can also check our [live demo](http://crispr-analyzer.dkfz.de), which you can also use to analyse your screening data.
@@ -54,6 +56,26 @@ __It is your responsibility to obtain all required licenses in case of commercia
 
 
 
+#### Latest Version and Changelog  
+
+
+```
+Version 1.14 (latest)
+- stability enhancements in report generation
+- fixed some UI typos
+- prepared basis for new features
+- added new parameter: max_upload -> sets the maximum allowed upload limit
+- introduced Kitematic-based installation
+
+Version 1.13
+- fixed some typos
+- fixed report generation issue with larger datasets
+
+OLDER VERSIONS are not available anymore.
+
+```
+
+
 
 ## User-Interface based installation (recommended) on macOS and Windows
 
@@ -61,54 +83,75 @@ __Installation Tutorial__
 
 <a href="https://www.youtube.com/watch?v=jlhpsN65-_s&t" target="_blank"><img src="https://github.com/boutroslab/crispr-analyzer/blob/master/images/CRISPRAnalyzeR_YT_kitematic.png" width="40%" alt="CRISPRAnalyzeR: How to install it using Kitematic"></a>
 
+
 This installation will use a tool called Kitematic to offer a user interface to start, stop or change settings of the CRISPRAnalyzeR.  
 In principal, you first install and start docker, then install and start kitematic and finally download CRISPRAnalyzeR.  
 
 __Individual Steps__
 
-1. Download the Docker Installer for your operating system from the [Docker Website](https://www.docker.com/community-edition#/download)
-2. Install the downloaded file
-3. Start Docker on your machine (e.g. by double clicking on the Docker icon on windows or Mac). 
-   A small docker symbol in the taskbar will tell you that docker is ready.
-4. Then download the docker toolbox and proceed as described above.
-5. Download the [Docker Toolbox](https://www.docker.com/products/docker-toolbox) from the docker [website](https://www.docker.com/products/docker-toolbox)
-6. Install the Docker Toolbox
-7. Start Kitematic, which comes with the docker toolbox
-8. Search for CRISPRAnalyzeR  
-	![Search for CRISPRAnalyzeR](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_search.png)
-9. Select CREATE to install the latest stable version of CRISPRAnalyzeR to install CRISPRAnalyzeR  
-10. Go to SETTINGS to adjust the parameters as shown below  
-	![CA_overview](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_overview.png)
-11. Hit the START button to start CRISPRAnalyzeR
-12. Copy the URL to the web browser to access CRISPRAnalyzeR  
+1. __Download the Docker Installer__ for your operating system from the [Docker Website](https://www.docker.com/community-edition#/download)
+2. __Install the downloaded file__
+3. __Start Docker__ on your machine (e.g. by double clicking on the Docker icon on windows or Mac). 
+	A small docker symbol in the taskbar will tell you that docker is ready.
+	
+5. __Download the [Docker Toolbox](https://www.docker.com/products/docker-toolbox)__ from the docker [website](https://www.docker.com/products/docker-toolbox)
+6. __Install the Docker Toolbox__
+7. __Start Kitematic__, which comes with the docker toolbox
+8. __Search for CRISPRAnalyzeR__  
+	  
+	![Search for CRISPRAnalyzeR](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_search.png)  
+	
+	__ATTENTION__ In case you will see a red error message like `Could not connect to xxxx`, this is an indication that you are behind a proxy server which blocks the access!  
+	If this is the case, please use a network connection without a proxy OR follow the __[Installation Procedure for Advanced Users](https://github.com/boutroslab/CRISPRAnalyzeR#command-line-installation-advanced-users)__
+	
+9. __Select CREATE__ to install the latest stable version of CRISPRAnalyzeR to install CRISPRAnalyzeR  
+10. __OPTIONAL__ If required, you can adjust a couple of parameters, such as a proxy server.  
+	All parameters are described in more detail __[below](https://github.com/boutroslab/CRISPRAnalyzeR#available-paramaters-to-start-crispranalyzer)__  
+	To adjust these parameters, click on the __Settings__ tab on the upper right corner:  
+	
+	![CA_overview](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_overview.png)  
+	
+11. Hit the __START__ button to start CRISPRAnalyzeR
+12. __Copy the URL to the web browser__ to access CRISPRAnalyzeR as shown in this picture:   
+	
 	![CA_url](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_URL.png)
+
+13. __Now you successfully installed and started CRISPRAnalyzeR!__
 
 
 
 ### How to Start, Stop or Restart CRISPRAnalyzeR
 
-Hit the start, stop or restart button.  
+Hit the __start, stop or restart__ button.  
 
 ![CA_overview](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_overview.png)
 
+
+
 ### How to adjust the CRISPRAnalyzeR settings
 
-As mentioned below, CRISPRAnalyzeR can be adjusted with several parameters.  
+As mentioned [below](https://github.com/boutroslab/CRISPRAnalyzeR#available-paramaters-to-start-crispranalyzer), CRISPRAnalyzeR can be adjusted with several parameters.  
 With the user-interface provided by Kitematic, you can easily adjust all parameters from the Settings section.  
 
-Open Kitematic and click on the CRISPRAnalyzeR image - you will see a SETTING button on the top right.
+Open Kitematic and click on the CRISPRAnalyzeR image - you will see a SETTING button on the top right.  
 
 ![CA_Options](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_settings.png)
+
+
 
 
 ### Install specific version
 
 1. Search for CRISPRAnalyzeR in the Kitematic UI repository
 2. Click on the three dots for more options  
-	![More options](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_moreoptions.png)
+	
+	![More options](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_moreoptions.png)  
+	
 3. Click on "Selected version"
 4. Select the version you want  
-	![Version](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_version.png)
+	
+	![Version](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_version.png)  
+	
 5. Click on the X at the bottom right
 6. Click CREATE
 
@@ -178,6 +221,8 @@ You can start and stop the CRISPRanalyzeR using docker.
 
 CRISPRAnalyzeR has been designed to be installed once on a machine and then accessed via a webbrowser. Therefore, you can adjust all parameters during the start of the CRISPRAnalyzeR.
 
+
+
 Parameter | Meaning | Default Value | Accepted Values 
 ----------|---------|---------------|-----------------
 __websockets_behind_proxy__ | use Websocket protocol | TRUE | TRUE or FALSE
@@ -190,8 +235,15 @@ __bowtie_threads__ | Number of bowtie2 threads for mapping | 2 | any number, mus
 __proxy_url__ | URL to your Proxy server | NULL | URL or NULL to inactivate
 __proxy_port__ | Proxy server Port | NULL |Port number of NULL to inactivate
 
+## How to use the parameters with the recommended Kitematic installation
 
-### How to use the parameters
+In Kitematic, just go to the settings tab and adjust the options.  
+Be sure to hit the save button and start/restart CRISPRAnalyzeR.
+
+![CA_Options](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_settings.png)
+
+
+### How to use the parameters with the command line
 
 All parameters can be set during the start by the following:
 
@@ -213,7 +265,3 @@ docker run --rm -e bowtie_threads=4 -e proxy_url="http://thisismyproxy.com" -e p
 
 
 
-
-## Installation Tutorial Windows
-
-## Installation Tutorial Ubuntu

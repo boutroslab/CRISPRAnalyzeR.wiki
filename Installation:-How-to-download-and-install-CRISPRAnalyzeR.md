@@ -1,5 +1,3 @@
-
-
 # How to download the CRISPRAnalyzeR
 
 #### You can also check our [live demo](http://crispr-analyzer.dkfz.de), which you can also use to analyse your screening data.
@@ -60,16 +58,35 @@ __It is your responsibility to obtain all required licenses in case of commercia
 
 
 ```
-Version 1.14 (latest)
-- stability enhancements in report generation
-- fixed some UI typos
-- prepared basis for new features
-- added new parameter: max_upload -> sets the maximum allowed upload limit
-- introduced Kitematic-based installation
+Version 1.50 (latest)
+- many fixes with mouse libraries
+- improoved speed
+- added new sample data for cell fittnes screen
 
-Version 1.13
-- fixed some typos
-- fixed report generation issue with larger datasets
+Version 1.40
+- added new library interface for pre-selection of screens
+- added pre-made library re-evaluation for addgene-provide libraries
+- fixed smaller bugs
+- speed increase for some functions
+- improved essential genes information
+- added Advanced Options to skip FASTQ Quality Report, create own regular expression, use bad-quality libraries
+
+Version 1.20
+- added new user interface for data upload
+- fixed many sgRNA libraries
+- added Addgene sgRNA libraries for easier use
+- started with BETA feature for gene essentiality
+- improved overall speed
+
+Version 1.17
+- fixed BAGEL issues
+- added the possibility to download all data from the DATA REVIEW tab
+- improved the performance ovberall
+- replaced FASTQ handling by new FASTQ and SAM parser based oN RUST -> speed increase by 6x!
+- improved report
+- added Visualization of GenomeCRISPR data in Hit Confirmation -> Gene Overview
+- added Essential / Non-essential gene Read count in Quality Control
+- added Essential/non-essential Log2 FC in Hit Calling section -> you can compare the effect to any published CRISPR screened cell line in GenomeCRISPR
 
 OLDER VERSIONS are not available anymore.
 
@@ -112,11 +129,22 @@ __Individual Steps__
 	![CA_overview](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_overview.png)  
 	
 11. Hit the __START__ button to start CRISPRAnalyzeR
-12. __Copy the URL to the web browser__ to access CRISPRAnalyzeR as shown in this picture:   
-	
-	![CA_url](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_URL.png)
 
-13. __Now you successfully installed and started CRISPRAnalyzeR!__
+12. __Adjust the port__ :
+	
+	Before using CRISPRAnalyzeR, you need to adjust the ports by going to Settings -> Ports as illustrated below:  
+	
+	![CA_port1](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_ports_new.png)
+	
+	Then proceed by clicking on __SAVE__, which will update the software:
+	
+	![CA_port2](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_ports_new2.png)
+
+13. __Copy http://localhost:8000/CRISPRAnalyzeR/ to the webbrowser__ to access CRISPRAnalyzeR.
+	
+	
+
+14. __Now you successfully installed and started CRISPRAnalyzeR!__
 
 
 
@@ -138,6 +166,8 @@ Open Kitematic and click on the CRISPRAnalyzeR image - you will see a SETTING bu
 ![CA_Options](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_settings.png)
 
 
+
+#### ATTENTION: For some genome-wide screens, the available "C Stack" memory might not be sufficient to render the report. In this case, [please increase the stack limit as shown HERE](https://github.com/boutroslab/CRISPRAnalyzeR/#increasing-the-core-ulimit).
 
 
 ### Install specific version
@@ -170,25 +200,31 @@ Open Kitematic and click on the CRISPRAnalyzeR image - you will see a SETTING bu
 3. Start Docker on your machine (e.g. by double clicking on the Docker icon on windows or Mac). 
    A small docker symbol in the taskbar will tell you that docker is ready.
 4. Open a terminal or command line (macOS: Terminal; Windows: cmd.exe)
-4. Download and run the CRISPRAnalyzeR directly from the online repository (without additional settings)
+5. Download and run the CRISPRAnalyzeR directly from the online repository (without additional settings)
    ```
-   docker run --rm -p 80:3838 boutroslab/crispranalyzer:latest
+   docker run --rm -p 8000:8000 boutroslab/crispranalyzer:latest
    ```
-   It is important to keep the __80:3838__ as this tells the software how to access it via the browser.  
+   It is important to keep the __8000:8000__ as this tells the software how to access it via the browser.  
    By default, CRISPRAnalyzeR can be accessed by the web-browser using __http://localhost/CRISPRAnalyzeR__.
    
    If you want to run a specific version, just replace the `latest` with the specific version number
    
    ```
-   docker run --rm -p 80:3838 boutroslab/crispranalyzer:1.08
+   docker run --rm -p 8000:8000 boutroslab/crispranalyzer:1.40
    ```
    
    All pre-configured versions are listed at the [Docker Hub](https://hub.docker.com/r/boutroslab/crispranalyzer/tags/).  
    
-   
-5. __Familiarize with the parameters you can use to start the CRISPRanalyzeR - they offer proxy settings or additional databases and local sgRNA re-evaluation.__
+   #### ATTENTION: For some genome-wide screens, the available "C Stack" memory might not be sufficient to render the report. In this case, [please increase the stack limit as shown HERE](https://github.com/boutroslab/CRISPRAnalyzeR/#increasing-the-core-ulimit).
 
-6. Access CRISPRAnalyzeR using your web-browser - __http://localhost/CRISPRAnalyzeR__
+   
+   
+6. __Familiarize with the parameters you can use to start the CRISPRanalyzeR - they offer proxy settings or additional databases and local sgRNA re-evaluation.__
+
+7. Access CRISPRAnalyzeR using your web-browser - __http://localhost/CRISPRAnalyzeR__
+
+#### ATTENTION: For some genome-wide screens, the available "C Stack" memory might not be sufficient to render the report. In this case, [please increase the stack limit as shown HERE](https://github.com/boutroslab/CRISPRAnalyzeR/#increasing-the-core-ulimit).
+
 
 
 CRISPRAnalyzeR re-evaluates every sgRNA during the analysis process. Thus, it needs to map each sgRNA against the reference genome.  
@@ -208,12 +244,13 @@ In case you would like to update CRISPRAnalyzer to the latest version, just type
 to download the latest version and then run it as described above:
 
  ```
-   docker run --rm -p 80:3838 boutroslab/crispranalyzer:latest
+   docker run --rm -p 8000:8000 boutroslab/crispranalyzer:latest
  ```
 
 ## How to Start and Restart the CRISPRAnalyzeR
 
 You can start and stop the CRISPRanalyzeR using docker.
+
 
 ---
 
@@ -226,6 +263,7 @@ CRISPRAnalyzeR has been designed to be installed once on a machine and then acce
 Parameter | Meaning | Default Value | Accepted Values 
 ----------|---------|---------------|-----------------
 __websockets_behind_proxy__ | use Websocket protocol | TRUE | TRUE or FALSE
+__downloadlogs__ | Allow the download of LOG files | RTRUE| TRUE or FALSE
 __verbose_logfiles__ | output of log files | TRUE | TRUE or FALSE
 __COSMIC_database__ | Filename of the COSMIC Mutant database (CosmicMutantExport.tsv) | NULL | CosmicMutantExport.tsv
 __EnrichR__ | Whether to enable or disable the Enrichr API access | TRUE | TRUE or FALSE
@@ -238,7 +276,7 @@ __proxy_port__ | Proxy server Port | NULL |Port number of NULL to inactivate
 ## How to use the parameters with the recommended Kitematic installation
 
 In Kitematic, just go to the settings tab and adjust the options.  
-Be sure to hit the save button and start/restart CRISPRAnalyzeR.
+__Be sure to hit the save button__ after you have adjusted the settings.
 
 ![CA_Options](https://github.com/boutroslab/crispr-analyzer/blob/master/images/CA_kitematic_settings.png)
 
@@ -248,7 +286,7 @@ Be sure to hit the save button and start/restart CRISPRAnalyzeR.
 All parameters can be set during the start by the following:
 
 ```bash
-docker run --rm -e PARAMETER1 -e PARAMETER2 -e PARAMETER3 -p 80:3838 boutroslab/crispranalyzer:latest
+docker run --rm -e PARAMETER1 -e PARAMETER2 -e PARAMETER3 -p 8000:8000 boutroslab/crispranalyzer:latest
 ```
 
 this means you always need to add `-e` in front of the parameters, e.g.:
@@ -260,8 +298,5 @@ this means you always need to add `-e` in front of the parameters, e.g.:
 e.g.
 
 ```bash
-docker run --rm -e bowtie_threads=4 -e proxy_url="http://thisismyproxy.com" -e proxy_port=80 -p 80:3838 boutroslab/crispranalyzer:latest
+docker run --rm -e bowtie_threads=4 -e proxy_url="http://thisismyproxy.com" -e proxy_port=80 -p 8000:8000 boutroslab/crispranalyzer:latest
 ```
-
-
-
